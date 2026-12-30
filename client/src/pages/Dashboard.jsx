@@ -69,29 +69,38 @@ function Dashboard() {
 
         <div className="dashboard-nav-actions">
           <NotificationBell />
+<div className="user-mini">
+  <div className="avatar">
+    {user.name?.charAt(0)?.toUpperCase() || "U"}
+  </div>
 
-          <div className="user-mini">
-            <div className="avatar">
-              {user.name?.charAt(0)?.toUpperCase() || "U"}
-            </div>
+  <div className="user-mini-info">
+    <strong>
+      {user.name || "Community User"}
+    </strong>
 
-            <div className="user-mini-info">
-              <strong>
-                {user.name || "Community User"}
-              </strong>
+    <small>
+      {user.hometown || "Your hometown"}
+    </small>
+  </div>
+</div>
 
-              <small>
-                {user.hometown || "Your hometown"}
-              </small>
-            </div>
-          </div>
+{user.role === "admin" && (
+  <Link
+    to="/admin"
+    className="logout-btn"
+    style={{ textDecoration: "none" }}
+  >
+    🛡️ Admin Dashboard
+  </Link>
+)}
 
-          <button
-            className="logout-btn"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
+<button
+  className="logout-btn"
+  onClick={handleLogout}
+>
+  Logout
+</button>
         </div>
       </nav>
 
